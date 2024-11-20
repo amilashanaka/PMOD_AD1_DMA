@@ -100,7 +100,7 @@
 	    // Internal registers
     reg [9:0] sample_count = 0; // Counter for generated samples
     reg [1:0] state = 0;        // State machine
-    reg [31:0] ad1_data =  2'b11;
+    wire [31:0] ad1_data =  0;
     reg [31:0] ad1_data_r;
     // State machine states
     localparam IDLE      = 2'b00;
@@ -113,43 +113,43 @@
 	
 	
 // Instantiation of Axi Bus Interface S00_AXI
-	PmodAD1_v1_0_S00_AXI # (
-        .INCLUDE_DEBUG_INTERFACE(INCLUDE_DEBUG_INTERFACE),
-		.C_S_AXI_DATA_WIDTH(C_S00_AXI_DATA_WIDTH),
-		.C_S_AXI_ADDR_WIDTH(C_S00_AXI_ADDR_WIDTH),
-        .AD1_CLOCKS_PER_BIT(AD1_CLOCKS_PER_BIT),//1 bit per 200ns
-        .AD1_CLOCKS_BEFORE_DATA(AD1_CLOCKS_BEFORE_DATA),//600ns
-        .AD1_CLOCKS_AFTER_DATA(AD1_CLOCKS_AFTER_DATA),//5us
-        .AD1_CLOCKS_BETWEEN_TRANSACTIONS(AD1_CLOCKS_BETWEEN_TRANSACTIONS)//4us
-	) PmodAD1_v1_0_S00_AXI_inst (
-        .ad1_cs     (ad1_cs   ),
-        .ad1_sdin0  (ad1_sdin0),
-        .ad1_sdin1  (ad1_sdin1),
-        .ad1_sclk   (ad1_sclk ),
-        .led(led),
+//	PmodAD1_v1_0_S00_AXI # (
+//        .INCLUDE_DEBUG_INTERFACE(INCLUDE_DEBUG_INTERFACE),
+//		.C_S_AXI_DATA_WIDTH(C_S00_AXI_DATA_WIDTH),
+//		.C_S_AXI_ADDR_WIDTH(C_S00_AXI_ADDR_WIDTH),
+//        .AD1_CLOCKS_PER_BIT(AD1_CLOCKS_PER_BIT),//1 bit per 200ns
+//        .AD1_CLOCKS_BEFORE_DATA(AD1_CLOCKS_BEFORE_DATA),//600ns
+//        .AD1_CLOCKS_AFTER_DATA(AD1_CLOCKS_AFTER_DATA),//5us
+//        .AD1_CLOCKS_BETWEEN_TRANSACTIONS(AD1_CLOCKS_BETWEEN_TRANSACTIONS)//4us
+//	) PmodAD1_v1_0_S00_AXI_inst (
+//        .ad1_cs     (ad1_cs   ),
+//        .ad1_sdin0  (ad1_sdin0),
+//        .ad1_sdin1  (ad1_sdin1),
+//        .ad1_sclk   (ad1_sclk ),
+//        .led(led),
             
-		.S_AXI_ACLK(s00_axi_aclk),
-		.S_AXI_ARESETN(s00_axi_aresetn),
-		.S_AXI_AWADDR(s00_axi_awaddr),
-		.S_AXI_AWPROT(s00_axi_awprot),
-		.S_AXI_AWVALID(s00_axi_awvalid),
-		.S_AXI_AWREADY(s00_axi_awready),
-		.S_AXI_WDATA(s00_axi_wdata),
-		.S_AXI_WSTRB(s00_axi_wstrb),
-		.S_AXI_WVALID(s00_axi_wvalid),
-		.S_AXI_WREADY(s00_axi_wready),
-		.S_AXI_BRESP(s00_axi_bresp),
-		.S_AXI_BVALID(s00_axi_bvalid),
-		.S_AXI_BREADY(s00_axi_bready),
-		.S_AXI_ARADDR(s00_axi_araddr),
-		.S_AXI_ARPROT(s00_axi_arprot),
-		.S_AXI_ARVALID(s00_axi_arvalid),
-		.S_AXI_ARREADY(s00_axi_arready),
-		.S_AXI_RDATA(s00_axi_rdata),
-		.S_AXI_RRESP(s00_axi_rresp),
-		.S_AXI_RVALID(s00_axi_rvalid),
-		.S_AXI_RREADY(s00_axi_rready)
-	);
+//		.S_AXI_ACLK(s00_axi_aclk),
+//		.S_AXI_ARESETN(s00_axi_aresetn),
+//		.S_AXI_AWADDR(s00_axi_awaddr),
+//		.S_AXI_AWPROT(s00_axi_awprot),
+//		.S_AXI_AWVALID(s00_axi_awvalid),
+//		.S_AXI_AWREADY(s00_axi_awready),
+//		.S_AXI_WDATA(s00_axi_wdata),
+//		.S_AXI_WSTRB(s00_axi_wstrb),
+//		.S_AXI_WVALID(s00_axi_wvalid),
+//		.S_AXI_WREADY(s00_axi_wready),
+//		.S_AXI_BRESP(s00_axi_bresp),
+//		.S_AXI_BVALID(s00_axi_bvalid),
+//		.S_AXI_BREADY(s00_axi_bready),
+//		.S_AXI_ARADDR(s00_axi_araddr),
+//		.S_AXI_ARPROT(s00_axi_arprot),
+//		.S_AXI_ARVALID(s00_axi_arvalid),
+//		.S_AXI_ARREADY(s00_axi_arready),
+//		.S_AXI_RDATA(s00_axi_rdata),
+//		.S_AXI_RRESP(s00_axi_rresp),
+//		.S_AXI_RVALID(s00_axi_rvalid),
+//		.S_AXI_RREADY(s00_axi_rready)
+//	);
 	
  
 	
@@ -218,7 +218,7 @@
                         if (m_axis_tready & s00_axi_awready ) begin
                             // Send random number to AXI Stream
                   
-                              m_axis_tdata <= s00_axi_wdata;
+                              m_axis_tdata <= ad1_data;
                             
                            
                             m_axis_tvalid <= 1;
@@ -250,32 +250,32 @@
     
     
 
-//    wire drdy;
+    wire drdy;
 
 
-//    ad1_spi #(
-//        .INCLUDE_DEBUG_INTERFACE(INCLUDE_DEBUG_INTERFACE),
-//        .CLOCKS_PER_BIT(AD1_CLOCKS_PER_BIT),
-//        .CLOCKS_BEFORE_DATA(AD1_CLOCKS_BEFORE_DATA),
-//        .CLOCKS_AFTER_DATA(AD1_CLOCKS_AFTER_DATA),
-//        .CLOCKS_BETWEEN_TRANSACTIONS(AD1_CLOCKS_BETWEEN_TRANSACTIONS)
-//    ) m_ad1_spi (
-//        .clk(m_axis_aclk),
-//        .rst(~m_axis_aresetn),
-//        .cs(ad1_cs),
-//        .sdin0(ad1_sdin0),
-//        .sdin1(ad1_sdin1),
-//        .sclk(ad1_sclk),
-//        .drdy(drdy),
-//        .dout0(ad1_data[15:00]),
-//        .dout1(ad1_data[31:16]),
-//        .led(led)
-//    );
+    ad1_spi #(
+        .INCLUDE_DEBUG_INTERFACE(INCLUDE_DEBUG_INTERFACE),
+        .CLOCKS_PER_BIT(AD1_CLOCKS_PER_BIT),
+        .CLOCKS_BEFORE_DATA(AD1_CLOCKS_BEFORE_DATA),
+        .CLOCKS_AFTER_DATA(AD1_CLOCKS_AFTER_DATA),
+        .CLOCKS_BETWEEN_TRANSACTIONS(AD1_CLOCKS_BETWEEN_TRANSACTIONS)
+    ) m_ad1_spi (
+        .clk(m_axis_aclk),
+        .rst(~m_axis_aresetn),
+        .cs(ad1_cs),
+        .sdin0(ad1_sdin0),
+        .sdin1(ad1_sdin1),
+        .sclk(ad1_sclk),
+        .drdy(drdy),
+        .dout0(ad1_data[15:00]),
+        .dout1(ad1_data[31:16]),
+        .led(led)
+    );
 
 
-//    always@(posedge m_axis_aclk)
-//        if (drdy == 1)
-//            ad1_data_r <= ad1_data;
+    always@(posedge m_axis_aclk)
+        if (drdy == 1)
+            ad1_data_r <= ad1_data;
 
 	// User logic ends
 	endmodule
